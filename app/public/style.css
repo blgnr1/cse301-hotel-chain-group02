@@ -1,0 +1,95 @@
+/*
+ * CSE 301 Database Management - Fall 2026 - Group02
+ * Hotel Chain Reservation System - Stylesheet
+ * Members: Emre Ayan (230610049), Duha Tutal (230610012), Kerem Bilginer (230610014),
+ *          Emirhan Coban (230610001), Kardelen Bayraktar (230610053)
+ */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f4f6f9;
+    color: #1f2937;
+    line-height: 1.5;
+}
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.topbar {
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.brand { color: #fff; text-decoration: none; font-size: 1.2rem; font-weight: 700; }
+.badge-group { background: #2563eb; color: #fff; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+.nav { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
+.nav a { color: #e2e8f0; text-decoration: none; font-weight: 500; }
+.nav a:hover { color: #60a5fa; }
+.user-pill { background: #1e293b; color: #cbd5e1; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; }
+.btn-logout { background: #dc2626; color: #fff !important; padding: 5px 12px; border-radius: 6px; }
+.btn-logout:hover { background: #b91c1c; }
+.main-content { padding: 26px 20px 48px; min-height: calc(100vh - 120px); }
+.footer { background: #e2e8f0; color: #475569; padding: 14px 0; font-size: 0.84rem; text-align: center; }
+
+h1, h2, h3 { color: #0f172a; margin-top: 0; }
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+.stat-label { font-size: 0.82rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-value { font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+
+.form-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 4px; min-width: 150px; flex: 1; }
+label { font-size: 0.85rem; font-weight: 600; color: #334155; }
+input, select, textarea {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    background: #fff;
+}
+button, .btn {
+    display: inline-block;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+button:hover, .btn:hover { background: #1d4ed8; }
+.btn-success { background: #16a34a; }
+.btn-success:hover { background: #15803d; }
+.btn-danger { background: #dc2626; }
+.btn-danger:hover { background: #b91c1c; }
+.btn-secondary { background: #475569; }
+.btn-secondary:hover { background: #334155; }
+.btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+th { background: #f8fafc; color: #334155; font-weight: 600; }
+tr:hover { background: #f8fafc; }
+
+.alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-weight: 500; }
+.alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.alert-info { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+.status-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; }
+.status-confirmed { background: #dbeafe; color: #1e40af; }
+.status-checked_in { background: #fef3c7; color: #92400e; }
+.status-completed { background: #dcfce7; color: #166534; }
+.status-cancelled { background: #fee2e2; color: #991b1b; }
+.pagination { display: flex; gap: 10px; align-items: center; margin-top: 14px; }

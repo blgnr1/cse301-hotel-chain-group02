@@ -1,0 +1,30 @@
+{
+  "demo_res_id": 1201,
+  "demo_room_id": 3,
+  "efficiency": {
+    "reservations_naive": [
+      1561,
+      462223
+    ],
+    "reservations_opt": [
+      2,
+      273
+    ],
+    "analytics_naive": [
+      2516,
+      467870
+    ],
+    "analytics_opt": [
+      15,
+      1076
+    ],
+    "hotels_naive": [
+      100,
+      6704
+    ],
+    "hotels_opt": [
+      4,
+      211
+    ]
+  }
+}

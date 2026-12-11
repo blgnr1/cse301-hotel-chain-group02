@@ -1,0 +1,39 @@
+# CSE 301 Database Management - Fall 2026 - Group02
+# Members: Emre Ayan (230610049), Duha Tutal (230610012), Kerem Bilginer (230610014),
+#          Emirhan Coban (230610001), Kardelen Bayraktar (230610053)
+services:
+  db:
+    image: mariadb:10.11
+    container_name: group02_hotel_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: hotel_chain_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./sql/01_Group02_Part1_HotelChainDB.sql:/docker-entrypoint-initdb.d/01_schema_and_data.sql:ro
+      - ./sql/02_Group02_Part2_Procedures_Triggers.sql:/docker-entrypoint-initdb.d/02_procedures_triggers.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    container_name: group02_hotel_web
+    restart: unless-stopped
+    ports:
+      - "8085:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: hotel_chain_db
+      DB_USER: root
+      DB_PASS: rootpassword
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./app:/var/www/html
